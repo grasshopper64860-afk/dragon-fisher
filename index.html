@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ドラゴンフィッシャー</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="hero-panel" aria-label="ゲーム画面">
+        <div id="titleScreen" class="screen-overlay title-screen">
+          <div class="title-content">
+            <p class="eyebrow">RETRO DRAGON FISHING RPG</p>
+            <h2>ドラゴンフィッシャー</h2>
+            <p>竜の棲む湖へ旅立ち、釣り上げた素材で道具を鍛え、全ての竜を図鑑に刻め。</p>
+            <button id="startButton" class="primary-button" type="button">冒険を始める</button>
+          </div>
+        </div>
+
+        <div id="clearScreen" class="screen-overlay clear-screen" hidden>
+          <div class="title-content">
+            <p class="eyebrow">DRAGON CODEX COMPLETE</p>
+            <h2>竜釣り王、誕生</h2>
+            <p>全てのドラゴンを釣り上げた。湖の伝説は、君の釣り竿に結ばれた。</p>
+            <button id="continueButton" class="primary-button" type="button">湖に戻る</button>
+          </div>
+        </div>
+
+        <div class="top-bar">
+          <div>
+            <p class="eyebrow">RETRO DRAGON FISHING</p>
+            <h1>ドラゴンフィッシャー</h1>
+          </div>
+          <div class="wallet">
+            <span>釣果</span>
+            <strong id="catchCount">0</strong>
+          </div>
+        </div>
+
+        <div class="play-grid">
+          <section class="scene-wrap" aria-label="釣り場">
+            <canvas id="scene" width="720" height="460"></canvas>
+            <div class="battle-readout">
+              <div>
+                <span>距離</span>
+                <meter id="distanceMeter" min="0" max="100" value="100"></meter>
+              </div>
+              <div>
+                <span>テンション</span>
+                <meter id="tensionMeter" min="0" max="100" value="0"></meter>
+              </div>
+              <div>
+                <span>ドラゴン気力</span>
+                <meter id="staminaMeter" min="0" max="100" value="100"></meter>
+              </div>
+            </div>
+          </section>
+
+          <aside class="control-panel" aria-label="操作">
+            <div class="status-card">
+              <h2 id="dragonName">火竜の幼竜</h2>
+              <p id="dragonFlavor">熱い鱗を持つ、気性の荒い小型竜。</p>
+              <div class="tag-row" id="dragonTags"></div>
+            </div>
+
+            <label class="field">
+              <span>釣り場</span>
+              <select id="speciesSelect"></select>
+            </label>
+
+            <label class="field">
+              <span>狙うランク</span>
+              <select id="rankSelect"></select>
+            </label>
+
+            <button id="castButton" class="primary-button" type="button">竿を投げる</button>
+            <button id="reelButton" class="reel-button" type="button" disabled>巻く</button>
+
+            <p id="message" class="message">竿を投げて、ドラゴンが疲れた瞬間に巻こう。</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="progress-grid">
+        <section class="panel">
+          <div class="section-head">
+            <h2>釣具</h2>
+            <span id="powerScore">総合 0</span>
+          </div>
+          <div id="gearList" class="gear-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <h2>素材</h2>
+            <span>種族別</span>
+          </div>
+          <div id="materialList" class="material-list"></div>
+        </section>
+
+        <section class="panel codex">
+          <div class="section-head">
+            <h2>竜図鑑</h2>
+            <span id="codexProgress">0 / 15</span>
+          </div>
+          <div id="codexList" class="codex-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
